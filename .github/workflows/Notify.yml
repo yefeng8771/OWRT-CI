@@ -135,13 +135,13 @@ jobs:
           set -euo pipefail
           # 仅在 secret 就绪时发送通知
           if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_CHAT_ID:-}" ]; then
-            echo "TG_BOT_TOKEN 或 TG_CHAT_ID 未配置，跳过通知推送"
+            echo "::error::TG_BOT_TOKEN 或 TG_CHAT_ID 未配置，未能发送通知"
             {
               echo "$HEADER"; echo
               [ -n "$REPORT" ] && { echo "$REPORT"; echo; }
               echo "$TAGS"
             } >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit 1
           fi
           if [ -n "$REPORT" ]; then
             TEXT="$(printf '%s\n\n%s\n\n%s' "$HEADER" "$REPORT" "$TAGS")"
